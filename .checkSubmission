@@ -27,18 +27,18 @@ if ! javac -cp .:${JUNITPATH} ${ROLEFILE}; then
   exit 1
 fi
 
-if ! grep -Pzq "@(Parameterized)?Test[^\(]{1,15}(public)? void roleTest1" ${ROLETEST}; then
-  echo "Warning Submission Incomplete: ${ROLETEST} does not contain a JUnit test method called roleTest1, but should"
+if ! grep -Pzq "@(Parameterized)?Test[^\(]{1,15}(public)? void ${ROLE,,}Test1" ${ROLETEST}; then
+  echo "Warning Submission Incomplete: ${ROLETEST} does not contain a JUnit test method called ${ROLE,,}Test1, but should"
   exit 1
 fi
 
-if ! grep -Pzq "@(Parameterized)?Test[^\(]{1,15}(public)? void roleTest2" ${ROLETEST}; then
-  echo "Warning Submission Incomplete: ${ROLETEST} does not contain a JUnit test method called roleTest2, but should"
+if ! grep -Pzq "@(Parameterized)?Test[^\(]{1,15}(public)? void ${ROLE,,}Test2" ${ROLETEST}; then
+  echo "Warning Submission Incomplete: ${ROLETEST} does not contain a JUnit test method called ${ROLE,,}Test2, but should"
   exit 1
 fi
 
-if ! grep -Pzq "@(Parameterized)?Test[^\(]{1,15}(public)? void roleTest3" ${ROLETEST}; then
-  echo "Warning Submission Incomplete: ${ROLETEST} does not contain a JUnit test method called roleTest3, but should"
+if ! grep -Pzq "@(Parameterized)?Test[^\(]{1,15}(public)? void ${ROLE,,}Test3" ${ROLETEST}; then
+  echo "Warning Submission Incomplete: ${ROLETEST} does not contain a JUnit test method called ${ROLE,,}Test3, but should"
   exit 1
 fi
 
