@@ -22,7 +22,7 @@ public interface BackendInterface {
      * the tree passed to this backend' constructor.  Don't forget to 
      * create a Comparator to pass to the constructor for each Song object that
      * you create.  This will be used to store these songs in order within your
-     * tree, and to retrieve them by {{SortBy}} range in the getRange method.
+     * tree, and to retrieve them by energy range in the getRange method.
      * @param filename is the name of the csv file to load data from
      * @throws IOException when there is trouble finding/reading file
      */
@@ -30,50 +30,50 @@ public interface BackendInterface {
 
     /**
      * Retrieves a list of song titles from the tree passed to the contructor.
-     * The songs should be ordered by the songs' {{SortBy}}, and fall within
-     * the specified range of {{SortBy}} values.  This {{SortBy}} range will
+     * The songs should be ordered by the songs' energy, and fall within
+     * the specified range of energy values.  This energy range will
      * also be used by future calls to filterSongs and getFiveMost.
      *
-     * If a {{FilterBy}} filter has been set using the filterSongs method
+     * If a danceability filter has been set using the filterSongs method
      * below, then only songs that pass that filter should be included in the
      * list of titles returned by this method.
      *
      * When null is passed as either the low or high argument to this method,
      * that end of the range is understood to be unbounded.  For example, a 
-     * argument for the hight parameter means that there is no maximum 
-     * {{SortBy}} to include in the returned list.
+     * null argument for the hight parameter means that there is no maximum 
+     * energy to include in the returned list.
      *
-     * @param low is the minimum {{SortBy}} of songs in the returned list
-     * @param high is the maximum {{SortBy}} of songs in the returned list
+     * @param low is the minimum energy of songs in the returned list
+     * @param high is the maximum energy of songs in the returned list
      * @return List of titles for all songs from low to high that pass any
      *     set filter, or an empty list when no such songs can be found
      */
-    public List<String> getRange(Integer low, Integer high);
+    public List<String> getAndSetRange(Integer low, Integer high);
 
     /**
-     * Retrieves a list of song titles that have a {{FilterBy}} that is
-     * {{FilterDirection}} the specified threshold.  Similar to the getRange
+     * Retrieves a list of song titles that have a danceability that is
+     * larger than the specified threshold.  Similar to the getRange
      * method: this list of song titles should be ordered by the songs'
-     * {{SortBy}}, and should only include songs that fall within the specified
-     * range of {{SortBy}} values that was established by the most recent call
+     * energy, and should only include songs that fall within the specified
+     * range of energy values that was established by the most recent call
      * to getRange.  If getRange has not previously been called, then no low
-     * or high {{SortBy}} bound should be used.  The filter set by this method
+     * or high energy bound should be used.  The filter set by this method
      * will be used by future calls to the getRange and fiveMost methods.
      *
      * When null is passed as the threshold to this method, then no 
-     * {{FilterBy}} threshold should be used.  This clears the filter.
+     * danceability threshold should be used.  This clears the filter.
      *
      * @param threshold filters returned song titles to only include songs that
-     *     have a {{FilterBy}} that is {{FilterDirection}} this threshold.
+     *     have a danceability that is larger than this threshold.
      * @return List of titles for songs that meet this filter requirement and
-     *     are within any previously set {{SortBy}} range, or an empty list 
+     *     are within any previously set energy range, or an empty list 
      *     when no such songs can be found
      */
-    public List<String> filterSongs(Integer threshold);
+    public List<String> applyAndSetFilter(Integer threshold);
 
     /**
      * This method returns a list of song titles representing the five
-     * {{FiveMost}} songs that both fall within any attribute range specified
+     * most recent songs that both fall within any attribute range specified
      * by the most recent call to getRange, and conform to any filter set by
      * the most recent call to filteredSongs.  The order of the song titles 
      * in this returned list is up to you.
@@ -81,7 +81,7 @@ public interface BackendInterface {
      * If fewer than five such songs exist, return all of them.  And return an
      * empty list when there are no such songs.
      *
-     * @return List of five {{FiveMost}} song titles
+     * @return List of five most recent song titles
      */
     public List<String> fiveMost();
 }

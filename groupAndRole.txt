@@ -1,3 +1,3 @@
-You have been assigned to group  for this first project.
-Your assigned role for this project is:  developer
-You can find the introduction videso for your groupmates on piazza through the link: 
+You have been assigned to group P1.2242 for this first project.
+Your assigned role for this project is: backend developer
+You can find the introduction video for your groupmates on piazza through the link: https://piazza.com/class/md0y7byegdo4wj/post/162
