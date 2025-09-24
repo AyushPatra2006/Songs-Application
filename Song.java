@@ -34,7 +34,7 @@ public class Song implements Comparable<Song> {
                 Comparator<Song> comparator) {
         this.title = title;
         this.artist = artist;
-        this.genres = genres;
+        this.genres = genre;
         this.year = year;
         this.bpm = bpm;
         this.energy = energy;

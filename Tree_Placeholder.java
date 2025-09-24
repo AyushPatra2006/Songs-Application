@@ -52,6 +52,7 @@ public class Tree_Placeholder implements IterableSortedCollection<Song> {
     public void setIteratorMax(Comparable<Song> max) { this.max = max; }
 
     public Iterator<Song> iterator() {
+	
         List<Song> tmp = new ArrayList<>(songs); // make a copy of list
         if(lastAddedSong != null) tmp.add(lastAddedSong); // with added song
 
@@ -59,7 +60,6 @@ public class Tree_Placeholder implements IterableSortedCollection<Song> {
         for(int i=0;i<tmp.size();i++)
             if( (min != null && min.compareTo(tmp.get(i)) > 0) ||
                 (max != null && max.compareTo(tmp.get(i)) < 0)) {
-
                 tmp.remove(i);
                 i--;
             }
