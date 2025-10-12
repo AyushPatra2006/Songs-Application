@@ -8,7 +8,8 @@ import java.util.NoSuchElementException;
  */
 public class RBTreeIterable<T extends Comparable<T>>
         extends RedBlackTree<T> implements IterableSortedCollection<T> {
-
+    private Comparable<T> max = null;
+    private Comparable<T> min = null;
     /**
      * Allows setting the start (minimum) value of the iterator. When this method is called,
      * every iterator created after it will use the minimum set by this method until this method
@@ -17,6 +18,7 @@ public class RBTreeIterable<T extends Comparable<T>>
      * @param min the minimum for iterators created for this tree, or null for no minimum
      */
     public void setIteratorMin(Comparable<T> min) {
+    	this.min = min;
     }
 
     /**
@@ -27,6 +29,7 @@ public class RBTreeIterable<T extends Comparable<T>>
      * @param max the maximum for iterators created for this tree, or null for no maximum
      */
     public void setIteratorMax(Comparable<T> max) {
+	this.max = max;
     }
 
     /**
@@ -39,7 +42,8 @@ public class RBTreeIterable<T extends Comparable<T>>
      * value and finishes with the highest value that exists in the tree.
      */
     public Iterator<T> iterator() {
-        return null;
+
+        return new TreeIterator(this.root,min,max);
     }
 
     /**
