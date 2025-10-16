@@ -71,7 +71,11 @@ public class RBTreeIterable<T extends Comparable<T>>
          * @param max  the maximum value that the iterator will return
          */
         public TreeIterator(BinaryNode<R> root, Comparable<R> min, Comparable<R> max) {
-        }
+        	this.min = min;
+		this.max = max;
+		this.stack = new Stack<>();
+		updateStack(root);
+	}
 
         /**
          * Helper method for initializing and updating the stack. This method both<br/>
@@ -85,13 +89,29 @@ public class RBTreeIterable<T extends Comparable<T>>
          * @param node the root node of the subtree to process
          */
         private void updateStack(BinaryNode<R> node) {
-        }
+        	if(node == null){ // Base case
+			return;
+		}
+		// if the Node value is smaller than min process the right subtree
+		if(min != null && min.compareTo(node.getData())>0){
+			updateStack(node.getRight());
+		}else{ // else add the node to the stack and process the left subtree
+			stack.push(node);
+			updateStack(node.getLeft());
+		}
+	}
 
         /**
          * Returns true if the iterator has another value to return, and false otherwise.
          */
         public boolean hasNext() {
-            return false;
+            if(!stack.isEmpty()){// make sure the stack is not empty
+		BinaryNode<R> node = stack.peek(); // look at the top of stack
+		if(max == null || max.compareTo(node.getData()) >= 0) { // if the node value is less than or equal to max return true
+		    return true;
+		}
+	    }
+	    return false;
         }
 
         /**
@@ -106,7 +126,16 @@ public class RBTreeIterable<T extends Comparable<T>>
          * @throws NoSuchElementException if the iterator has no more values to return
          */
         public R next() {
-            return null;
+	    // if hasNext() is false throw exception
+	    if (!hasNext()) { 
+       		throw new NoSuchElementException();
+            }
+	    // create a placehodernode to return
+	    BinaryNode<R> node = stack.pop();
+	    if(min == null || min.compareTo(node.getData())<= 0 && max == null || max.compareTo(node.getData()) >= 0  ) {// check if the node is in between the  min and max and  update the stack
+		updateStack(node.getRight());
+	    }
+            return node.getData();
         }
     }
 
