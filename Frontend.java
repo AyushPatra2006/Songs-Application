@@ -145,20 +145,31 @@ public class Frontend implements FrontendInterface{
 	}
 	private void energyHelper(String [] parts){
 	    if(parts.length == 2){
-                Integer max = Integer.parseInt(parts[1]);
-                if(0 <= max){
-                    songs = backend.getAndSetRange(0,max);
-                }else{
-                    System.out.println("invalid Input");
-                }
+                String maxStr = parts[1];
+		if(maxStr.matches("\\d+")){
+		    int max = Integer.parseInt(maxStr);
+                    if(0 <= max){
+                        songs = backend.getAndSetRange(0,max);
+                    } else{
+                        System.out.println("invalid Input");
+                    }
+		}else{
+		    System.out.println("Invalid input: max must be a non-negative integer.");
+		}
             }else if(parts.length == 3 ){
-                Integer min = Integer.parseInt(parts[1]);
-                Integer max = Integer.parseInt(parts[2]);
-                if(min <= max){
-                    songs = backend.getAndSetRange(min,max);
-                }else{
-                    System.out.println("invalid Input");
-                }
+		String minStr = parts[1];
+        	String maxStr = parts[2];
+		if(minStr.matches("\\d+") && maxStr.matches("\\d+")){
+                    int min = Integer.parseInt(parts[1]);
+           	    int max = Integer.parseInt(parts[2]);
+                    if(min <= max){
+                        songs = backend.getAndSetRange(min,max);
+                    }else{
+                    	System.out.println("invalid Input");
+                    }
+		}else{
+		    System.out.println("Invalid input: min and max must be non-negative integers.");
+		}
             }else{
                 System.out.println("Invalid input");
             }
