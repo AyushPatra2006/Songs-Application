@@ -36,7 +36,15 @@ public class Frontend implements FrontendInterface{
         while (commandStatus) {
             System.out.println("Enter CommandLine:");
             commandLine = in.nextLine();
-            processSingleCommand(commandLine);
+            try {
+		processSingleCommand(commandLine);
+	    } catch (IndexOutOfBoundsException e) {
+        	System.out.println("An error occurred while processing your command: index out of bounds.");
+            } catch (NumberFormatException e) {
+        	System.out.println("Invalid number format. Please enter valid input.");
+            } catch (Exception e) {
+            	System.out.println("Unexpected error: " + e.getMessage());
+            }
         }
 
     }
