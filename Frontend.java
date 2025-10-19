@@ -157,12 +157,12 @@ public class Frontend implements FrontendInterface{
 	            }else{
 		    	System.out.println("Invalid input: max must be a non-negative integer.");
 		    }
-                }else if(parts.length == 3 ){
+                }else if(parts.length == 4){
 		    String minStr = parts[1];
-        	    String maxStr = parts[2];
+        	    String maxStr = parts[3];
 		    if(minStr.matches("\\d+") && maxStr.matches("\\d+")){
-                    	int min = Integer.parseInt(parts[1]);
-           	    	int max = Integer.parseInt(parts[2]);
+                    	int min = Integer.parseInt(minStr);
+           	    	int max = Integer.parseInt(maxStr);
                     	if(min <= max){
                             songs = backend.getAndSetRange(min,max);
                     	}else{
