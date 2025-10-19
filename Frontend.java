@@ -185,16 +185,21 @@ public class Frontend implements FrontendInterface{
             }
 	}
 	private void showHelper(String [] parts){
-	    if(parts.length==2){
-            	int max = Integer.parseInt(parts[1]); 
-            	if(max >= 0){
-                    stringCoverter(songs, max);
-            	}else {
-            	    System.out.println("Invalid Input");
+	    try {
+	   	if(parts.length==2){
+            	    int max = Integer.parseInt(parts[1]); 
+            	    if(max >= 0){
+                    	stringCoverter(songs, max);
+            	    }else {
+            	    	System.out.println("Invalid Input");
+            	    }
+            	}else if(parts.length == 3){
+                    stringCoverter(backend.fiveMost(),5);
             	}
-            }else if(parts.length == 3){
-                stringCoverter(backend.fiveMost(),5);
-            }
+	    catch (NumberFormatException e) {
+        	System.out.println("Syntax error: Please enter a valid number for max.");
+        	System.out.println("Example: show 5");
+   	    }
 	}
     	private void stringCoverter(List songs, int max){
 		if (songs.isEmpty()) {
