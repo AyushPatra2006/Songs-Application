@@ -112,51 +112,16 @@ public class Frontend implements FrontendInterface{
             String key = parts[0];
             switch (key) {
                 case "load":
-                    if(parts.length == 2){
-                        try{
-                            backend.readData(parts[1]);
-                        }catch (IOException e){
-                            System.out.println("Not a valid input");
-                        }
-                    }
-                    break;
+                    loadHelper(parts);
+		    break;
                 case "energy":
-                    if(parts.length == 2){
-                        Integer max = Integer.parseInt(parts[1]);
-                        if(0 <= max){
-                            songs = backend.getAndSetRange(0,max);
-                        }else{
-                            System.out.println("invalid Input");
-                        }
-                    }else if(parts.length == 3 ){
-                        Integer min = Integer.parseInt(parts[1]);
-                        Integer max = Integer.parseInt(parts[2]);
-                        if(min <= max){
-                            songs = backend.getAndSetRange(min,max);
-                        }else{
-                            System.out.println("invalid Input");
-                        }
-                    }else{
-                        System.out.println("Invalid input");
-                    }
-                    break;
+                    energyHelper(parts);
+		    break;
                 case "danceability":
-                    if(parts.length == 2){
-                        Integer threshold = Integer.parseInt(parts[1]);
-                        songs = backend.applyAndSetFilter(threshold);
-                    }
+		    danceabilityHelper(parts);
                     break;
                 case "show":
-                    if(parts.length==2){
-                    int max = Integer.parseInt(parts[1]); 
-                        if(max >= 0){
-                            stringCoverter(songs, max);
-                        }else {
-                            System.out.println("Invalid Input");
-                        }
-                    }else if(parts.length == 3){
-                        stringCoverter(backend.fiveMost(),5);
-                    }
+		    showHelper(parts);
                     break;
                 case "help":
                     showCommandInstructions();
@@ -169,15 +134,62 @@ public class Frontend implements FrontendInterface{
                     break;
             }
         }
-    private void stringCoverter(List songs, int max){
-	if (songs.isEmpty()) {
-        	System.out.println("No songs available.");
-        	return;
+	private void loadHelper(String[] parts){
+	    if(parts.length == 2){
+        	try{
+                    backend.readData(parts[1]);
+                }catch (IOException e){
+                    System.out.println("Not a valid input");
+                }
+            }
+	}
+	private void energyHelper(String [] parts){
+	    if(parts.length == 2){
+                Integer max = Integer.parseInt(parts[1]);
+                if(0 <= max){
+                    songs = backend.getAndSetRange(0,max);
+                }else{
+                    System.out.println("invalid Input");
+                }
+            }else if(parts.length == 3 ){
+                Integer min = Integer.parseInt(parts[1]);
+                Integer max = Integer.parseInt(parts[2]);
+                if(min <= max){
+                    songs = backend.getAndSetRange(min,max);
+                }else{
+                    System.out.println("invalid Input");
+                }
+            }else{
+                System.out.println("Invalid input");
+            }
+	}
+	private void danceabilityHelper(String [] parts){
+	    if(parts.length == 2){
+                Integer threshold = Integer.parseInt(parts[1]);
+                songs = backend.applyAndSetFilter(threshold);
+            }
+	}
+	private void showHelper(String [] parts){
+	    if(parts.length==2){
+            	int max = Integer.parseInt(parts[1]); 
+            	if(max >= 0){
+                    stringCoverter(songs, max);
+            	}else {
+            	    System.out.println("Invalid Input");
+            	}
+            }else if(parts.length == 3){
+                stringCoverter(backend.fiveMost(),5);
+            }
+	}
+    	private void stringCoverter(List songs, int max){
+		if (songs.isEmpty()) {
+        		System.out.println("No songs available.");
+        		return;
+    		}
+        	int limit = Math.min(max, songs.size());
+		for(int i = 0;  i<max;i++){
+            		System.out.println(songs.get(i));
+        	}
     	}
-        int limit = Math.min(max, songs.size());
-	for(int i = 0;  i<max;i++){
-            System.out.println(songs.get(i));
-        }
-    }
     
 }
