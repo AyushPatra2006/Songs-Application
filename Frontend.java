@@ -144,35 +144,39 @@ public class Frontend implements FrontendInterface{
             }
 	}
 	private void energyHelper(String [] parts){
-	    if(parts.length == 2){
-                String maxStr = parts[1];
-		if(maxStr.matches("\\d+")){
-		    int max = Integer.parseInt(maxStr);
-                    if(0 <= max){
-                        songs = backend.getAndSetRange(0,max);
-                    } else{
-                        System.out.println("invalid Input");
-                    }
-		}else{
-		    System.out.println("Invalid input: max must be a non-negative integer.");
-		}
-            }else if(parts.length == 3 ){
-		String minStr = parts[1];
-        	String maxStr = parts[2];
-		if(minStr.matches("\\d+") && maxStr.matches("\\d+")){
-                    int min = Integer.parseInt(parts[1]);
-           	    int max = Integer.parseInt(parts[2]);
-                    if(min <= max){
-                        songs = backend.getAndSetRange(min,max);
-                    }else{
-                    	System.out.println("invalid Input");
-                    }
-		}else{
-		    System.out.println("Invalid input: min and max must be non-negative integers.");
-		}
-            }else{
-                System.out.println("Invalid input");
-            }
+	    try{
+	    	if(parts.length == 2){
+                    String maxStr = parts[1];
+		    if(maxStr.matches("\\d+")){
+		    	int max = Integer.parseInt(maxStr);
+                    	if(0 <= max){
+                            songs = backend.getAndSetRange(0,max);
+                    	} else{
+                            System.out.println("invalid Input");
+                    	}
+	            }else{
+		    	System.out.println("Invalid input: max must be a non-negative integer.");
+		    }
+                }else if(parts.length == 3 ){
+		    String minStr = parts[1];
+        	    String maxStr = parts[2];
+		    if(minStr.matches("\\d+") && maxStr.matches("\\d+")){
+                    	int min = Integer.parseInt(parts[1]);
+           	    	int max = Integer.parseInt(parts[2]);
+                    	if(min <= max){
+                            songs = backend.getAndSetRange(min,max);
+                    	}else{
+                    	    System.out.println("invalid Input");
+                    	}
+		    }else{
+		        System.out.println("Invalid input: min and max must be non-negative integers.");
+		    }
+            	}else{
+                    System.out.println("Invalid input");
+            	}
+	   } catch (NumberFormatException e) {
+        	System.out.println("Syntax error: min and max values must be numeric.");
+    	   }
 	}
 	private void danceabilityHelper(String [] parts){
 	    if(parts.length == 2){
