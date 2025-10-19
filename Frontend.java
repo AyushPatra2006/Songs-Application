@@ -189,19 +189,19 @@ public class Frontend implements FrontendInterface{
 	   	if(parts.length==2){
             	    int max = Integer.parseInt(parts[1]); 
             	    if(max >= 0){
-                    	stringCoverter(songs, max);
+                    	stringConverter(songs, max);
             	    }else {
             	    	System.out.println("Invalid Input");
             	    }
             	}else if(parts.length == 3){
-                    stringCoverter(backend.fiveMost(),5);
+                    stringConverter(backend.fiveMost(),5);
             	}
 	    catch (NumberFormatException e) {
         	System.out.println("Syntax error: Please enter a valid number for max.");
         	System.out.println("Example: show 5");
    	    }
 	}
-    	private void stringCoverter(List songs, int max){
+    	private void stringConverter(List songs, int max){
 		if (songs.isEmpty()) {
         		System.out.println("No songs available.");
         		return;
