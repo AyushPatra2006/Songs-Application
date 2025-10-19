@@ -161,8 +161,13 @@ public class Frontend implements FrontendInterface{
                     break;
             }
         }
-    private void stringCoverter(List songs, int Max){
-        for(int i = 0;  i<Max;i++){
+    private void stringCoverter(List songs, int max){
+	if (songs.isEmpty()) {
+        	System.out.println("No songs available.");
+        	return;
+    	}
+        int limit = Math.min(max, songs.size());
+	for(int i = 0;  i<max;i++){
             System.out.println(songs.get(i));
         }
     }
