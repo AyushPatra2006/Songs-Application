@@ -35,13 +35,15 @@ public class Backend implements BackendInterface {
     	String line = songRead.readLine(); //Set the value for line 
 
 	line = songRead.readLine();  //Skip the header
-
+	
+	try {
+	
         while(line != null) { //while loop for each line in songs.csv
 
 
 		String[] values = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1); //Use regex to split the line by commas and ""
 
-        	String title = values[0].replace("\"", ");
+        	String title = values[0].replace("\"", "");
 
         	String artist = values[1];
 
@@ -67,6 +69,10 @@ public class Backend implements BackendInterface {
 	line = songRead.readLine(); // next line
 
         }
+	
+	} catch (IOException e) {
+		System.err.println("Error accessing data: " + e.getMessage());
+	}
 
 	songRead.close(); //close buffered reader
     }
