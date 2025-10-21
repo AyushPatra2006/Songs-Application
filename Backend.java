@@ -136,10 +136,13 @@ public class Backend implements BackendInterface {
 	this.lowVal = low;
 	this.highVal = high;
 	
-	for(Song s : tree) {
-	    if((low == null || s.getEnergy() >= low) && (high == null || s.getEnergy() <= high)) { 
+	for(Song s : tree) { //
+
+	    if((low == null || s.getEnergy() >= low) && (high == null || s.getEnergy() <= high)) {
+ 
 		if(danceabilityVal == null) {//check if dacaeability has been set
 		    energy.add(s.getTitle());
+
 		} else if(s.getDanceability() > danceabilityVal) {
 		energy.add(s.getTitle());
 		}
@@ -173,8 +176,11 @@ public class Backend implements BackendInterface {
 	    this.danceabilityVal = threshold;
 	}
 	for(Song s : tree) {
+
 	    if(threshold == null || s.getDanceability() > threshold) {
+
 		if((lowVal == null || s.getEnergy() >= lowVal) && (highVal == null || s.getEnergy() <= highVal)) {//check if range has been set
+
 		    danceability.add(s.getTitle());
 		}
 	    }
@@ -198,11 +204,15 @@ public class Backend implements BackendInterface {
 	int count = 0;
 	List<String> fiveMostRecent = new ArrayList<>();
 	for(Song s : tree) {
+
             if(danceabilityVal == null || s.getDanceability() > danceabilityVal) { //check if danceability has been set
+
                 if((lowVal == null || s.getEnergy() >= lowVal) && (highVal == null || s.getEnergy() <= highVal)) { //check if range has been set
+
 		fiveMostRecent.add(s.getTitle());
 		count++;
 		if(count == 5) break; //break the loop when fiveMost is about to exceed 5
+
                 }
             }
         }
