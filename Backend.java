@@ -29,24 +29,45 @@ public class Backend implements BackendInterface {
      * @throws IOException when there is trouble finding/reading file
      */
     public void readData(String filename) throws IOException {
+
     	BufferedReader songRead = new BufferedReader(new FileReader(filename));
+
     	String line = songRead.readLine();
+
 	line = songRead.readLine();  //Skip the header
+
         while(line != null) {
-        String[] values = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1); //Use regex to split the line by commas and ""
-        String title = values[0].replace("\"", "");
-        String artist = values[1];
-        String genre = values[2];
-        int year = Integer.parseInt(values[3]);
-        int bpm = Integer.parseInt(values[4]);
-        int energy = Integer.parseInt(values[5]);
-        int danceability = Integer.parseInt(values[6]);
-        int loudness = Integer.parseInt(values[7]);
-        int liveness = Integer.parseInt(values[8]);
+
+
+		String[] values = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1); //Use regex to split the line by commas and ""
+
+        	String title = values[0].replace("\"", ");
+
+        	String artist = values[1];
+
+        	String genre = values[2];
+
+        	int year = Integer.parseInt(values[3]);
+
+        	int bpm = Integer.parseInt(values[4]);
+
+        	int energy = Integer.parseInt(values[5]);
+
+        	int danceability = Integer.parseInt(values[6]);
+
+        	int loudness = Integer.parseInt(values[7]);
+
+        	int liveness = Integer.parseInt(values[8]);
+
+
 	Comparator<Song> energyComparator = (e1, e2) -> Integer.compare(e1.getEnergy(), e2.getEnergy()); //create comparator
+
         tree.insert(new Song(title, artist, genre, year, bpm, energy, danceability, loudness, liveness, energyComparator));
+
 	line = songRead.readLine(); // next line
+
         }
+
 	songRead.close();
     }
 
