@@ -173,7 +173,10 @@ public class Backend implements BackendInterface {
 	List<String> danceability = new ArrayList<>();
 	if(threshold != null) {
 	    this.danceabilityVal = threshold;
+	} else {
+	  this.danceabilityVal = null;
 	}
+
 	for(Song s : tree) {
 
 	    if(threshold == null || s.getDanceability() > threshold) {
