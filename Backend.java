@@ -30,13 +30,13 @@ public class Backend implements BackendInterface {
      */
     public void readData(String filename) throws IOException {
 
-    	BufferedReader songRead = new BufferedReader(new FileReader(filename));
+    	BufferedReader songRead = new BufferedReader(new FileReader(filename)); //Create new buffered reader
 
-    	String line = songRead.readLine();
+    	String line = songRead.readLine(); //Set the value for line 
 
 	line = songRead.readLine();  //Skip the header
 
-        while(line != null) {
+        while(line != null) { //while loop for each line in songs.csv
 
 
 		String[] values = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1); //Use regex to split the line by commas and ""
@@ -68,7 +68,7 @@ public class Backend implements BackendInterface {
 
         }
 
-	songRead.close();
+	songRead.close(); //close buffered reader
     }
 
     /**
