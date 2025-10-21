@@ -42,6 +42,17 @@ public class Backend implements BackendInterface {
 	
         while(line != null) { //while loop for each line in songs.csv
 
+		int year = 0;
+		
+		int bpm = 0;
+
+		int energy = 0;
+
+		int danceability = 0;
+
+		int loudness = 0;
+
+		int liveness = 0;
 
 		String[] values = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1); //Use regex to split the line by commas and ""
 
@@ -51,18 +62,40 @@ public class Backend implements BackendInterface {
 
         	String genre = values[2];
 
-        	int year = Integer.parseInt(values[3]);
+		try {
+        	 year = Integer.parseInt(values[3]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 year = 0;
+		}
 
-        	int bpm = Integer.parseInt(values[4]);
+		try {
+        	 bpm = Integer.parseInt(values[4]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 bpm = 0;
+		}
 
-        	int energy = Integer.parseInt(values[5]);
+		try {
+        	energy = Integer.parseInt(values[5]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 energy = 0;
+		}
 
-        	int danceability = Integer.parseInt(values[6]);
+		try {
+        	danceability = Integer.parseInt(values[6]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 danceability = 0;
+		}
 
-        	int loudness = Integer.parseInt(values[7]);
-
-        	int liveness = Integer.parseInt(values[8]);
-
+		try {
+        	loudness = Integer.parseInt(values[7]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 loudness = 0;
+		}
+		try {
+        	liveness = Integer.parseInt(values[8]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 liveness = 0;
+		}
 
 
         tree.insert(new Song(title, artist, genre, year, bpm, energy, danceability, loudness, liveness, energyComparator));
