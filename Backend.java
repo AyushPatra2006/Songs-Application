@@ -35,7 +35,9 @@ public class Backend implements BackendInterface {
     	String line = songRead.readLine(); //Set the value for line 
 
 	line = songRead.readLine();  //Skip the header
-	
+
+	Comparator<Song> energyComparator = (e1, e2) -> Integer.compare(e1.getEnergy(), e2.getEnergy()); //create comparator
+
 	try {
 	
         while(line != null) { //while loop for each line in songs.csv
@@ -62,7 +64,6 @@ public class Backend implements BackendInterface {
         	int liveness = Integer.parseInt(values[8]);
 
 
-	Comparator<Song> energyComparator = (e1, e2) -> Integer.compare(e1.getEnergy(), e2.getEnergy()); //create comparator
 
         tree.insert(new Song(title, artist, genre, year, bpm, energy, danceability, loudness, liveness, energyComparator));
 
