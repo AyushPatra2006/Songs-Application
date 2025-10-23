@@ -60,10 +60,6 @@ public class Tree_Placeholder implements IterableSortedCollection<Song> {
         for(int i=0;i<tmp.size();i++)
             if( (min != null && min.compareTo(tmp.get(i)) > 0) ||
                 (max != null && max.compareTo(tmp.get(i)) < 0)) {
-<<<<<<< HEAD
-
-=======
->>>>>>> backend
                 tmp.remove(i);
                 i--;
             }

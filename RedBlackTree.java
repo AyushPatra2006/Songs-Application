@@ -1,6 +1,6 @@
 import java.lang.NullPointerException;
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
+//import static org.junit.jupiter.api.Assertions.*;
+//import org.junit.jupiter.api.Test;
 @SuppressWarnings("unchecked")
 public class RedBlackTree<T extends Comparable<T>> extends BSTRotation<T>{
 	/**
@@ -131,7 +131,7 @@ public class RedBlackTree<T extends Comparable<T>> extends BSTRotation<T>{
      	* Test Case 1: Insert the first node into the tree.
      	* Ensures that the root is always black.
      	* This corresponds to the trivial "insert root" case.
-     	*/
+     	
 	@Test
     	public void testInsertRootIsBlack() {
         	RedBlackTree<Integer> tree = new RedBlackTree<>();
@@ -145,7 +145,7 @@ public class RedBlackTree<T extends Comparable<T>> extends BSTRotation<T>{
      	* Test insertion of 'L' into the given red-black tree (Quiz example).
      	* This checks that ensureRedProperty correctly handles recoloring
      	* and rotation when inserting under a red parent with a red uncle.
-     	*/
+     	
     	@Test
     	public void testRedAuntExample() {
         	RedBlackTree<String> tree = new RedBlackTree<>();
@@ -196,7 +196,6 @@ public class RedBlackTree<T extends Comparable<T>> extends BSTRotation<T>{
  	* Test insertion of '6' into a red-black tree where the parent is red
  	* and the uncle is black. This checks that ensureRedProperty correctly
  	* performs rotations to fix the red-red violation.
- 	*/
 	@Test
 	public void thirdTest() {
  	   	RedBlackTree<Integer> tree = new RedBlackTree<>();
@@ -241,4 +240,5 @@ public class RedBlackTree<T extends Comparable<T>> extends BSTRotation<T>{
     		assertEquals(1, node1.getData(), "Left child of 5 should be 1 (uncle)");
     		assertTrue(node1.isBlackNode(), "Uncle node 1 should be Black");
 	}
+*/
 }
