@@ -1,6 +1,5 @@
 import java.io.*;
 import java.util.*;
-import java.nio.file.*;
 public class Backend implements BackendInterface {
     private IterableSortedCollection<Song> tree;
     private Integer lowVal = null;
@@ -29,25 +28,86 @@ public class Backend implements BackendInterface {
      * @throws IOException when there is trouble finding/reading file
      */
     public void readData(String filename) throws IOException {
-    	BufferedReader songRead = new BufferedReader(new FileReader(filename));
-    	String line = songRead.readLine();
+
+    	BufferedReader songRead = new BufferedReader(new FileReader(filename)); //Create new buffered reader
+
+    	String line = songRead.readLine(); //Set the value for line 
+
 	line = songRead.readLine();  //Skip the header
-        while(line != null) {
-        String[] values = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1); //Use regex to split the line by commas and ""
-        String title = values[0].replace("\"", "");
-        String artist = values[1];
-        String genre = values[2];
-        int year = Integer.parseInt(values[3]);
-        int bpm = Integer.parseInt(values[4]);
-        int energy = Integer.parseInt(values[5]);
-        int danceability = Integer.parseInt(values[6]);
-        int loudness = Integer.parseInt(values[7]);
-        int liveness = Integer.parseInt(values[8]);
+
 	Comparator<Song> energyComparator = (e1, e2) -> Integer.compare(e1.getEnergy(), e2.getEnergy()); //create comparator
+
+	try {
+	
+        while(line != null) { //while loop for each line in songs.csv
+
+		int year = 0;
+		
+		int bpm = 0;
+
+		int energy = 0;
+
+		int danceability = 0;
+
+		int loudness = 0;
+
+		int liveness = 0;
+
+		String[] values = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1); //Use regex to split the line by commas and ""
+
+        	String title = values[0].replace("\"", "");
+
+        	String artist = values[1];
+
+        	String genre = values[2];
+
+		try {
+        	 year = Integer.parseInt(values[3]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 year = 0;
+		}
+
+		try {
+        	 bpm = Integer.parseInt(values[4]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 bpm = 0;
+		}
+
+		try {
+        	energy = Integer.parseInt(values[5]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 energy = 0;
+		}
+
+		try {
+        	danceability = Integer.parseInt(values[6]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 danceability = 0;
+		}
+
+		try {
+        	loudness = Integer.parseInt(values[7]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 loudness = 0;
+		}
+		try {
+        	liveness = Integer.parseInt(values[8]);
+		} catch (NullPointerException | NumberFormatException e) {
+		 liveness = 0;
+		}
+
+
         tree.insert(new Song(title, artist, genre, year, bpm, energy, danceability, loudness, liveness, energyComparator));
+
 	line = songRead.readLine(); // next line
+
         }
-	songRead.close();
+	
+	} catch (IOException e) {
+		System.err.println("Error accessing data: " + e.getMessage());
+	}
+
+	songRead.close(); //close buffered reader
     }
 
     /**
@@ -75,10 +135,13 @@ public class Backend implements BackendInterface {
 	this.lowVal = low;
 	this.highVal = high;
 	
-	for(Song s : tree) {
-	    if((low == null || s.getEnergy() >= low) && (high == null || s.getEnergy() <= high)) { 
+	for(Song s : tree) { //
+
+	    if((low == null || s.getEnergy() >= low) && (high == null || s.getEnergy() <= high)) {
+ 
 		if(danceabilityVal == null) {//check if dacaeability has been set
 		    energy.add(s.getTitle());
+
 		} else if(s.getDanceability() > danceabilityVal) {
 		energy.add(s.getTitle());
 		}
@@ -110,10 +173,16 @@ public class Backend implements BackendInterface {
 	List<String> danceability = new ArrayList<>();
 	if(threshold != null) {
 	    this.danceabilityVal = threshold;
+	} else {
+	  this.danceabilityVal = null;
 	}
+
 	for(Song s : tree) {
+
 	    if(threshold == null || s.getDanceability() > threshold) {
+
 		if((lowVal == null || s.getEnergy() >= lowVal) && (highVal == null || s.getEnergy() <= highVal)) {//check if range has been set
+
 		    danceability.add(s.getTitle());
 		}
 	    }
@@ -137,11 +206,15 @@ public class Backend implements BackendInterface {
 	int count = 0;
 	List<String> fiveMostRecent = new ArrayList<>();
 	for(Song s : tree) {
+
             if(danceabilityVal == null || s.getDanceability() > danceabilityVal) { //check if danceability has been set
+
                 if((lowVal == null || s.getEnergy() >= lowVal) && (highVal == null || s.getEnergy() <= highVal)) { //check if range has been set
+
 		fiveMostRecent.add(s.getTitle());
 		count++;
 		if(count == 5) break; //break the loop when fiveMost is about to exceed 5
+
                 }
             }
         }
