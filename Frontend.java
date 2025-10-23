@@ -196,7 +196,7 @@ public class Frontend implements FrontendInterface{
             	}else if(parts.length == 3){
                     stringConverter(backend.fiveMost(),5);
             	}
-	    catch (NumberFormatException e) {
+	    }catch (NumberFormatException e) {
         	System.out.println("Syntax error: Please enter a valid number for max.");
         	System.out.println("Example: show 5");
    	    }

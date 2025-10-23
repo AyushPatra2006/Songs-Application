@@ -5,8 +5,8 @@ import java.util.Scanner;
  */
 public class App {
     public static void main(String[] args) {
-        IterableSortedCollection<Song> tree = new Tree_Placeholder(); 
-        BackendInterface backend = new Backend_Placeholder(tree);
+        RBTreeIterable<Song> tree = new RBTreeIterable(); 
+        Backend backend = new Backend(tree);
         Scanner in = new Scanner(System.in);
         FrontendInterface frontend = new Frontend(in,backend);
 
