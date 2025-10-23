@@ -1,0 +1,50 @@
+≈
+public class Frontend implements FrontendInterFace{
+//public Frontend(Scanner in, BackendInterface backend)
+    // Your constructor must have the signature above. This class must rely
+    // only on the provided Scanner to read input from the user, and must
+    // use the provided BackendInterface reference to compute the results
+    // of a command requested by the user.
+
+    /**
+     * Displays instructions for the syntax of user commands.  And then 
+     * repeatedly gives the user an opportunity to issue new commands until
+     * they enter "quit".  Uses the evaluateSingleCommand method below to
+     * parse and run each command entered by the user.  If the backend ever
+     * throws any exceptions, they should be caught here and reported to the
+     * user.  The user should then continue to be able to issue subsequent
+     * commands until they enter "quit".  This method must use the scanner
+     * passed into the constructor to read commands input by the user.
+     */
+    @Override
+    public void runCommandLoop(){
+	
+    }
+
+    /**
+     * Displays instructions for the user to understand the syntax of commands
+     * that they are able to enter.  This should be displayed once from the
+     * command loop, before the first user command is read in, and then later
+     * in response to the user entering the command: help.
+     * 
+     * The lowercase words in the following examples are keywords that the 
+     * user must match exactly in their commands, while the upper case words
+     * are placeholders for arguments that the user can specify.  The following
+     * are examples of valid command syntax that your frontend should be able
+     * to handle correctly.
+     * 
+     * load FILEPATH
+     * energy MAX
+     * energy MIN to MAX
+     * danceability MIN 
+     * show MAX_COUNT
+     * show most recent
+     * help
+     * quit
+     */
+    @Override
+    public void showCommandInstructions(){
+       
+    }
+
+}
