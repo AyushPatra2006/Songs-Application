@@ -19,7 +19,7 @@ public class Tree_Placeholder implements IterableSortedCollection<Song> {
         this.lastAddedSong = data; 
     }
 
-    public boolean contains(Comparable<Song> find) {
+    public boolean contains(Comparable<Song> find) throws NullPointerException {
         return find.compareTo(lastAddedSong) == 0;
     }
 
@@ -52,6 +52,10 @@ public class Tree_Placeholder implements IterableSortedCollection<Song> {
     public void setIteratorMax(Comparable<Song> max) { this.max = max; }
 
     public Iterator<Song> iterator() {
+<<<<<<< HEAD
+=======
+	
+>>>>>>> backend
         List<Song> tmp = new ArrayList<>(songs); // make a copy of list
         if(lastAddedSong != null) tmp.add(lastAddedSong); // with added song
 
@@ -59,7 +63,10 @@ public class Tree_Placeholder implements IterableSortedCollection<Song> {
         for(int i=0;i<tmp.size();i++)
             if( (min != null && min.compareTo(tmp.get(i)) > 0) ||
                 (max != null && max.compareTo(tmp.get(i)) < 0)) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> backend
                 tmp.remove(i);
                 i--;
             }
